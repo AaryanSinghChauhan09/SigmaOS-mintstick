@@ -39,25 +39,37 @@ pub struct Plan {
 
 impl Plan {
     /// Empty plan.
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
 
     /// Append a step; fails on empty description.
     pub fn add_step(&mut self, step: impl Into<String>) -> Result<(), PlanError> {
         let step = step.into();
-        if step.trim().is_empty() { return Err(PlanError::EmptyStep); }
+        if step.trim().is_empty() {
+            return Err(PlanError::EmptyStep);
+        }
         self.steps.push(step);
         Ok(())
     }
 
     /// Number of steps.
-    pub fn len(&self) -> usize { self.steps.len() }
+    pub fn len(&self) -> usize {
+        self.steps.len()
+    }
 
     /// Whether the plan has no steps.
-    pub fn is_empty(&self) -> bool { self.steps.is_empty() }
+    pub fn is_empty(&self) -> bool {
+        self.steps.is_empty()
+    }
 
     /// Validate the plan is non-empty.
     pub fn validate(&self) -> Result<(), PlanError> {
-        if self.steps.is_empty() { Err(PlanError::EmptyPlan) } else { Ok(()) }
+        if self.steps.is_empty() {
+            Err(PlanError::EmptyPlan)
+        } else {
+            Ok(())
+        }
     }
 
     /// Execute steps in order via `exec`; first failure aborts and is
@@ -73,6 +85,44 @@ impl Plan {
             done.push(step.clone());
         }
         Ok(done)
+    }
+
+    /// Step descriptions in order.
+    pub fn steps(&self) -> &[String] {
+        &self.steps
+    }
+
+    /// Load a plan from a text file: one step per line, blank lines and
+    /// `#` comments ignored. A missing file yields an empty plan.
+    pub fn load_from(path: &std::path::Path) -> Result<Self, PlanError> {
+        let text = match std::fs::read_to_string(path) {
+            Ok(t) => t,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Self::new()),
+            Err(e) => return Err(PlanError::StepFailed(e.to_string())),
+        };
+        let mut plan = Self::new();
+        for (n, line) in text.lines().enumerate() {
+            let step = line.trim();
+            if step.is_empty() || step.starts_with('#') {
+                continue;
+            }
+            plan.add_step(step)
+                .map_err(|_| PlanError::StepFailed(format!("line {}: empty step", n + 1)))?;
+        }
+        Ok(plan)
+    }
+
+    /// Save the plan to a text file, one step per line.
+    pub fn save_to(&self, path: &std::path::Path) -> Result<(), PlanError> {
+        let mut out = String::new();
+        for step in &self.steps {
+            out.push_str(step);
+            out.push('\n');
+        }
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).map_err(|e| PlanError::StepFailed(e.to_string()))?;
+        }
+        std::fs::write(path, out).map_err(|e| PlanError::StepFailed(e.to_string()))
     }
 }
 
@@ -91,26 +141,37 @@ mod tests {
     fn run_executes_in_order() {
         let p = plan();
         let done = p.run(|_| Ok(())).unwrap();
-        assert_eq!(done, vec!["partition".to_string(), "install base".to_string()]);
+        assert_eq!(
+            done,
+            vec!["partition".to_string(), "install base".to_string()]
+        );
     }
 
     #[test]
     fn failure_aborts_plan() {
         let p = plan();
-        let res = p.run(|s| if s == "install base" { Err("boom".into()) } else { Ok(()) });
+        let res = p.run(|s| {
+            if s == "install base" {
+                Err("boom".into())
+            } else {
+                Ok(())
+            }
+        });
         assert!(matches!(res, Err(PlanError::StepFailed(_))));
     }
 
     #[test]
     fn empty_step_rejected() {
-        assert!(matches!(Plan::new().add_step(" "), Err(PlanError::EmptyStep)));
+        assert!(matches!(
+            Plan::new().add_step(" "),
+            Err(PlanError::EmptyStep)
+        ));
     }
 
     #[test]
     fn empty_plan_run_fails() {
         assert_eq!(Plan::new().run(|_| Ok(())), Err(PlanError::EmptyPlan));
     }
-
 }
 
 /// Backwards-compatible component handle (kept for existing callers/tests).
@@ -122,6 +183,13 @@ pub struct Component {
 impl Component {
     /// Create the component handle.
     pub fn new() -> Self {
-        Self { name: "SigmaOS Component" }
+        Self {
+            name: "SigmaOS Component",
+        }
+    }
+
+    /// Component name.
+    pub fn name(&self) -> &'static str {
+        self.name
     }
 }
