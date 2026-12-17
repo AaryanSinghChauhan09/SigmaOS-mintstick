@@ -11,6 +11,9 @@
 //! executes each step as a shell command via `sh -c`, in order,
 //! stopping at the first failure.
 
+#![forbid(unsafe_code)]
+#![deny(clippy::all)]
+
 use std::path::PathBuf;
 use std::process::ExitCode;
 
