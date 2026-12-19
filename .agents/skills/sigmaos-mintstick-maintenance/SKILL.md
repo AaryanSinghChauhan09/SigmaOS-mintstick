@@ -1,6 +1,6 @@
 ---
 name: sigmaos-mintstick-maintenance
-description: Maintain SigmaOS-mintstick (system): Mint stick component for SigmaOS
+description: "Maintain SigmaOS-mintstick (system): Mint stick component for SigmaOS"
 ---
 
 # SigmaOS-mintstick Maintenance & Parity Skill
