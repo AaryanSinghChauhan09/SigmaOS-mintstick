@@ -3,7 +3,7 @@ name = "SigmaOS-mintstick"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Mint stick component for SigmaOS"
+description = "Live USB writer (mintstick model) - device detection and image-write planning"
 upstream = []
 
 [contract]
