@@ -7,7 +7,7 @@ description = "Live USB writer (mintstick model) - device detection and image-wr
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-mintstick"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
