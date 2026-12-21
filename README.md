@@ -7,6 +7,12 @@
 - **Provides:** `component`
 - **Depends on:** `SigmaOS-system`
 
+## Status
+
+**consolidated** — consolidated into `SigmaOS-ISO`
+
+Generated scaffold stub; working implementation already exists in SigmaOS-ISO. Repo archived (reversible via unarchive).
+
 ## CLI
 
 ```
