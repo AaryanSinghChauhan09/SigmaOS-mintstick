@@ -1,6 +1,6 @@
 # SigmaOS-mintstick Component Wiki
 
-Mint stick component for SigmaOS
+Live USB writer (mintstick model) - device detection and image-write planning
 
 ## Component contract
 
