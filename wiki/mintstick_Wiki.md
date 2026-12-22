@@ -4,7 +4,7 @@ Live USB writer (mintstick model) - device detection and image-write planning
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-mintstick`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
