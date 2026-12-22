@@ -1,6 +1,6 @@
 # SigmaOS-mintstick
 
-- **Description:** Mint stick component for SigmaOS
+- **Description:** Live USB writer (mintstick model) - device detection and image-write planning
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~366 non-empty LOC
 - **Tests:** `tests/` present

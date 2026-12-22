@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Mint stick component for SigmaOS
+- **Description:** Live USB writer (mintstick model) - device detection and image-write planning
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-mintstick` · Version `0.1.0` · Kind `image_writer` · Category `Utilities`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
