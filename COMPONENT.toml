@@ -11,7 +11,7 @@ provides = ["sigmaos-mintstick"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
-status = "Implemented"
+status = "Consolidated"
 test_evidence = "Compiles and passes AAA unit tests"
 next_milestone = "Hardware and runtime integration"
 
