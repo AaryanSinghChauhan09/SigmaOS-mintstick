@@ -63,6 +63,20 @@ Architectural and reliability patterns inspired by mature open-source components
 2. Ensure 100% offline-first local asset bundling (zero CDN) and sandboxed parsing for untrusted documents.
 3. Integrate unified suite IPC with `SigmaOS-office` for seamless cross-app linking.
 
+### Debian-Track Readiness (Debian/Mint-style stability)
+
+`mintstick` targets the Mint userland, which is Debian/Ubuntu-based — the
+SigmaOS Debian trixie edition is its primary runtime:
+
+1. **Runtime verification** — exercise the component inside the trixie
+   live image (`debian-live-build.yml` QEMU boot) and the installer e2e
+   (`debian-installer-e2e.yml`) before claiming Debian-track support.
+2. **Packaging** — ship as a `.deb` via `SigmaOS-pkgs-deb`
+   (`trixie-sigmaos` suite); ingestion requires the maintainer signing
+   key (`SIGMAOS_DEB_SIGN_KEY` from CI secrets, never committed).
+3. **Parity upkeep** — track Debian `stable`/Mint point releases;
+   document divergences from the Mint/Ubuntu behaviour being mirrored.
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
