@@ -17,7 +17,7 @@
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use sigmaos_mintstick::Plan;
+use sigmaos_mintstick::{execute, inspect_image, plan_write, preview, Plan};
 
 fn fail(msg: impl std::fmt::Display) -> ExitCode {
     eprintln!("sigmaos-mintstick: {msg}");
@@ -31,7 +31,10 @@ const USAGE: &str = "usage: sigmaos-mintstick <command>\n\
          \x20 list <plan-file>\n\
          \x20 remove <plan-file> <index>\n\
          \x20 run <plan-file>\n\
-         \x20 clear <plan-file>";
+         \x20 clear <plan-file>\n\
+         \x20 inspect <image>\n\
+         \x20 plan-write --image I --device D [--allow-non-iso] [--json]\n\
+         \x20 write --image I --device D [--yes] [--allow-non-iso]";
 
 fn usage() -> ! {
     eprintln!("{USAGE}");
@@ -165,6 +168,75 @@ fn main() -> ExitCode {
             }
             println!("cleared {}", file.display());
             ExitCode::SUCCESS
+        }
+        "inspect" => {
+            let Some(img) = rest.first() else { usage() };
+            match inspect_image(&PathBuf::from(img)) {
+                Ok(info) => {
+                    println!("iso9660: {}", info.is_iso9660);
+                    println!("volume id: {}", info.volume_id);
+                    println!("volume sectors: {}", info.volume_sectors);
+                    println!("image bytes: {}", info.image_bytes);
+                    ExitCode::SUCCESS
+                }
+                Err(e) => fail(e),
+            }
+        }
+        "plan-write" | "write" => {
+            let mut image: Option<PathBuf> = None;
+            let mut device: Option<PathBuf> = None;
+            let mut allow_non_iso = false;
+            let mut json = false;
+            let mut yes = false;
+            let mut i = 0usize;
+            while i < rest.len() {
+                match rest[i].as_str() {
+                    "--image" => {
+                        i += 1;
+                        image = rest.get(i).map(PathBuf::from);
+                    }
+                    "--device" => {
+                        i += 1;
+                        device = rest.get(i).map(PathBuf::from);
+                    }
+                    "--allow-non-iso" => allow_non_iso = true,
+                    "--json" => json = true,
+                    "--yes" => yes = true,
+                    other => return fail(format!("unknown flag '{other}'")),
+                }
+                i += 1;
+            }
+            let (Some(img), Some(dev)) = (image, device) else {
+                usage();
+            };
+            let plan = match plan_write(&img, &dev, allow_non_iso) {
+                Ok(p) => p,
+                Err(e) => return fail(e),
+            };
+            if cmd == "plan-write" {
+                if json {
+                    match serde_json::to_string_pretty(&plan) {
+                        Ok(s) => println!("{s}"),
+                        Err(e) => return fail(e),
+                    }
+                } else {
+                    print!("{}", preview(&plan));
+                }
+                return ExitCode::SUCCESS;
+            }
+            // write: preview always; execute only with --yes.
+            print!("{}", preview(&plan));
+            if !yes {
+                eprintln!("aborted: re-run with --yes to write to {}", plan.device);
+                return ExitCode::FAILURE;
+            }
+            match execute(&plan) {
+                Ok(()) => {
+                    println!("write complete");
+                    ExitCode::SUCCESS
+                }
+                Err(e) => fail(e),
+            }
         }
         _ => usage(),
     }

@@ -13,8 +13,8 @@ depends_on = ["SigmaOS-system"]
 
 [maturity]
 status = "Consolidated"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+test_evidence = "cargo test: 12 tests (plan executor + ISO9660 inspect, write-plan validation, mount/system-device guards, CLI); clippy -D warnings and fmt clean; dd write verified byte-identical on fake device"
+next_milestone = "Real-device e2e on USB media (maintainer hardware)"
 
 [consolidation]
 status = "consolidated"
