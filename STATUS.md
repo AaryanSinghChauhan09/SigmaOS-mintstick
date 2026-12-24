@@ -71,8 +71,10 @@ SigmaOS Debian trixie edition is its primary runtime:
 1. **Runtime verification** — exercise the component inside the trixie
    live image (`debian-live-build.yml` QEMU boot) and the installer e2e
    (`debian-installer-e2e.yml`) before claiming Debian-track support.
-2. **Packaging** — ship as a `.deb` via `SigmaOS-pkgs-deb`
-   (`trixie-sigmaos` suite); ingestion requires the maintainer signing
+2. **Packaging** — **done 2026-12-24:** `scripts/build-deb.sh` packs
+   `sigmaos_mintstick` into a `trixie-sigmaos` `.deb`; the package is in
+   `sigmaos-base`'s `Depends` and covered by pkgs-deb lintian/smoke/
+   piuparts CI. Archive ingestion still requires the maintainer signing
    key (`SIGMAOS_DEB_SIGN_KEY` from CI secrets, never committed).
 3. **Parity upkeep** — track Debian `stable`/Mint point releases;
    document divergences from the Mint/Ubuntu behaviour being mirrored.
