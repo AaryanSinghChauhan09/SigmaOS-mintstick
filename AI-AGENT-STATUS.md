@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-mintstick
 - **Description:** Live USB writer (mintstick model) - device detection and image-write planning
-- **Implementation:** Rust — 3 source file(s), ~439 LOC + 1 shell script(s), ~78 LOC
+- **Implementation:** Rust — 3 source file(s), ~915 LOC + 2 shell script(s), ~171 LOC
 - **Language:** rust · **Maturity:** Consolidated
 - **Tests:** `tests/` present · **CI workflows:** 4
-- **Last commit:** docs(readme): replace placeholder See-Also tails with registry descriptions (2026-12-23)
+- **Last commit:** skills: add Kali Linux benchmarks to parity skill (2026-12-24)
 - **Working tree:** clean
 
 ## Connection status
@@ -26,9 +26,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## What's next
 
 - **Declared maturity:** `Consolidated`
-- **Next milestone:** Hardware and runtime integration
-- **Test evidence:** Compiles and passes AAA unit tests
-- Declared next milestone: Hardware and runtime integration
+- **Next milestone:** Real-device e2e on USB media (maintainer hardware)
+- **Test evidence:** cargo test: 12 tests (plan executor + ISO9660 inspect, write-plan validation, mount/system-device guards, CLI); clippy -D warnings and fmt clean; dd write verified byte-identical on fake device
+- Declared next milestone: Real-device e2e on USB media (maintainer hardware)
 - Verify declared maturity against `cargo test` evidence in STATUS.md; close any gap before claiming a higher tier.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 

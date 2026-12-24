@@ -84,9 +84,9 @@ SigmaOS Debian trixie edition is its primary runtime:
 ## What's next
 
 - **Declared maturity:** `Consolidated`
-- **Next milestone:** Hardware and runtime integration
-- **Test evidence:** Compiles and passes AAA unit tests
-- Declared next milestone: Hardware and runtime integration
+- **Next milestone:** Real-device e2e on USB media (maintainer hardware)
+- **Test evidence:** cargo test: 12 tests (plan executor + ISO9660 inspect, write-plan validation, mount/system-device guards, CLI); clippy -D warnings and fmt clean; dd write verified byte-identical on fake device
+- Declared next milestone: Real-device e2e on USB media (maintainer hardware)
 - Verify declared maturity against `cargo test` evidence in STATUS.md; close any gap before claiming a higher tier.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
