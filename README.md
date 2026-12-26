@@ -2,8 +2,8 @@
 
 - **Description:** Live USB writer (mintstick model) - device detection and image-write planning
 - **Language:** rust · **Maturity:** Consolidated
-- **Implementation:** Rust crate — 2 source file(s), ~366 non-empty LOC
-- **Tests:** `tests/` present
+- **Implementation:** Rust crate — 2 source file(s), ~842 non-empty LOC
+- **Tests:** `tests/` present · ships a `.deb` via `scripts/build-deb.sh`
 - **Provides:** `sigmaos-mintstick`
 - **Depends on:** `SigmaOS-system`
 
@@ -24,15 +24,18 @@ commands:
   remove <plan-file> <index>
   run <plan-file>
   clear <plan-file>
+  inspect <image>
+  plan-write --image I --device D [--allow-non-iso] [--json]
+  write --image I --device D [--yes] [--allow-non-iso]
 ```
 
 ## Next milestone
 
-Hardware and runtime integration
+Real-device e2e on USB media (maintainer hardware)
 
 ## Test evidence
 
-Compiles and passes AAA unit tests
+cargo test: 12 tests (plan executor + ISO9660 inspect, write-plan validation, mount/system-device guards, CLI); clippy -D warnings and fmt clean; dd write verified byte-identical on fake device
 
 ## Quick start
 
@@ -42,9 +45,14 @@ cargo run --release -- --help
 # or install: cargo install --path .
 ```
 
+```sh
+scripts/build-deb.sh        # emits ./<pkg>_<ver>_*.deb
+sudo apt install ./*.deb      # Debian-track install
+```
+
 ## What's next
 
-- Declared next milestone: Hardware and runtime integration
+- Declared next milestone: Real-device e2e on USB media (maintainer hardware)
 - Verify declared maturity against `cargo test` evidence in STATUS.md; close any gap before claiming a higher tier.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
@@ -74,7 +82,3 @@ rather than hand-editing._
 - [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
 - [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
 - [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
-
-## Depends on
-
-- [SigmaOS-system](https://github.com/AaryanSinghChauhan09/SigmaOS-system) — Base system orchestration, process supervision, and resource management
