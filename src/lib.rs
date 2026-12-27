@@ -126,54 +126,6 @@ impl Plan {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn plan() -> Plan {
-        let mut p = Plan::new();
-        p.add_step("partition").unwrap();
-        p.add_step("install base").unwrap();
-        p
-    }
-
-    #[test]
-    fn run_executes_in_order() {
-        let p = plan();
-        let done = p.run(|_| Ok(())).unwrap();
-        assert_eq!(
-            done,
-            vec!["partition".to_string(), "install base".to_string()]
-        );
-    }
-
-    #[test]
-    fn failure_aborts_plan() {
-        let p = plan();
-        let res = p.run(|s| {
-            if s == "install base" {
-                Err("boom".into())
-            } else {
-                Ok(())
-            }
-        });
-        assert!(matches!(res, Err(PlanError::StepFailed(_))));
-    }
-
-    #[test]
-    fn empty_step_rejected() {
-        assert!(matches!(
-            Plan::new().add_step(" "),
-            Err(PlanError::EmptyStep)
-        ));
-    }
-
-    #[test]
-    fn empty_plan_run_fails() {
-        assert_eq!(Plan::new().run(|_| Ok(())), Err(PlanError::EmptyPlan));
-    }
-}
-
 /// Backwards-compatible component handle (kept for existing callers/tests).
 #[derive(Debug, Default)]
 pub struct Component {
@@ -595,5 +547,53 @@ mod write_tests {
         let m = parse_mounts(text);
         assert_eq!(m[0], ("/dev/sda1".to_string(), "/".to_string()));
         assert_eq!(m[1].1, "/proc");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn plan() -> Plan {
+        let mut p = Plan::new();
+        p.add_step("partition").unwrap();
+        p.add_step("install base").unwrap();
+        p
+    }
+
+    #[test]
+    fn run_executes_in_order() {
+        let p = plan();
+        let done = p.run(|_| Ok(())).unwrap();
+        assert_eq!(
+            done,
+            vec!["partition".to_string(), "install base".to_string()]
+        );
+    }
+
+    #[test]
+    fn failure_aborts_plan() {
+        let p = plan();
+        let res = p.run(|s| {
+            if s == "install base" {
+                Err("boom".into())
+            } else {
+                Ok(())
+            }
+        });
+        assert!(matches!(res, Err(PlanError::StepFailed(_))));
+    }
+
+    #[test]
+    fn empty_step_rejected() {
+        assert!(matches!(
+            Plan::new().add_step(" "),
+            Err(PlanError::EmptyStep)
+        ));
+    }
+
+    #[test]
+    fn empty_plan_run_fails() {
+        assert_eq!(Plan::new().run(|_| Ok(())), Err(PlanError::EmptyPlan));
     }
 }
