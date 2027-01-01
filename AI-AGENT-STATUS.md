@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-mintstick
 - **Description:** Live USB writer (mintstick model) - device detection and image-write planning
-- **Implementation:** Rust — 3 source file(s), ~915 LOC + 2 shell script(s), ~171 LOC
+- **Implementation:** Rust — 3 source file(s), ~915 LOC + 2 shell script(s), ~214 LOC
 - **Language:** rust · **Maturity:** Consolidated
 - **Tests:** `tests/` present · **CI workflows:** 4
-- **Last commit:** skills: add Kali Linux benchmarks to parity skill (2026-12-24)
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
 - **Working tree:** clean
 
 ## Connection status
