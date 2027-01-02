@@ -1,6 +1,7 @@
 ## SigmaOS-mintstick
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-mintstick — Development Plan
 - [mintstick_Wiki](mintstick_Wiki.md) — SigmaOS-mintstick Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-mintstick — Regression Matrix
 - [SIGMAOS-MINTSTICK_Wiki](SIGMAOS-MINTSTICK_Wiki.md) — SigmaOS-SigmaOS-mintstick Component Wiki
